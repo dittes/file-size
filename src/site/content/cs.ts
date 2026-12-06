@@ -19,6 +19,9 @@ export const ui: Ui = {
     close: 'Zavřít menu',
     language: 'Jazyk',
     allCompress: 'Všechny nástroje pro zmenšení',
+    allLimits: 'Všechny limity',
+    allCalculators: 'Všechny kalkulačky',
+    allGuides: 'Všechny průvodce',
     home: 'file-size.com – úvod',
     breadcrumb: 'Drobečková navigace',
     skip: 'Přejít na obsah',
@@ -55,7 +58,7 @@ export const ui: Ui = {
   section: {
     related: 'Související nástroje',
     faq: 'Časté dotazy',
-    more: 'Další nástroje ze stejné rodiny',
+    more: 'Související bezplatné nástroje',
     howTitle: 'Jak to funguje',
     steps: ['Přetáhněte nebo vyberte soubor.', 'Zvolte sílu nebo cílovou velikost.', 'Sledujte, jak se zmenšuje, a stáhněte výsledek.'],
     guides: 'Průvodce',

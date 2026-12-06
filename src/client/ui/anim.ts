@@ -83,7 +83,7 @@ export function confetti(host: HTMLElement, at?: DOMRect) {
   const r = at ?? hr;
   const cx = r.left + r.width / 2 - hr.left;
   const cy = r.top + r.height / 2 - hr.top;
-  const colors = ['#5a3fd6', '#18a36b', '#f5b400', '#e8553e', '#2f8fd6', '#8b74f0'];
+  const colors = ['#2557d6', '#18a36b', '#f5b400', '#e8553e', '#2f8fd6', '#5b85e8'];
   for (let i = 0; i < 28; i++) {
     const c = document.createElement('span');
     c.className = 'confetti';

@@ -1,4 +1,5 @@
 import { LANGS, LANG_META, SISTERS, SITE_NAME, SITE_URL, type Lang } from './i18n.ts';
+import { FAMILY, familyFor } from './family.ts';
 import { PAGES, PAGE_BY_ID, childrenOf, hasLang, langsOf, pageUrl, type PageDef } from './pages.ts';
 import { CONTENT, type Content } from './content/index.ts';
 import type { Block, PageCopy } from './content/types.ts';
@@ -12,7 +13,7 @@ export interface Assets {
   css: string[];
 }
 
-export const LEGAL_EMAIL = 'open-online@dittes.info';
+export const LEGAL_EMAIL = 'file-size@dittes.info';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -115,9 +116,17 @@ function header(page: PageDef, lang: Lang, c: Content): string {
   const langLinks = LANGS.map(
     (l) => `<a href="${hasLang(page.id, l) ? pageUrl(page.id, l) : `/${l}/`}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_META[l].name}</a>`,
   ).join('');
-  const compressItems = COMPRESS_MENU.map(
-    ([id, ic]) => `<a class="menu__link" href="${pageUrl(id, lang)}"><span class="menu__icon">${icon(ic, 18)}</span><span>${esc(P[id].nav)}</span></a>`,
-  ).join('');
+  const item = (id: string, ic = iconFor(id)) => `<a class="menu__link" href="${pageUrl(id, lang)}"><span class="menu__icon">${icon(ic, 18)}</span><span>${esc(P[id].nav)}</span></a>`;
+  const compressItems = COMPRESS_MENU.map(([id, ic]) => item(id, ic)).join('');
+  const dropdown = (group: string, hub: string, label: string, items: string, all: string, wide = false) => `<li class="nav__item">
+          <details class="menu">
+            <summary class="nav__link"${cur(group)}>${esc(label)}${icon('chevronDown', 14)}</summary>
+            <div class="menu__panel${wide ? ' menu__panel--wide' : ''}">${items}<a class="menu__all" href="${pageUrl(hub, lang)}">${esc(all)} →</a></div>
+          </details>
+        </li>`;
+  const limitItems = childrenOf('limits', lang).map((p) => item(p.id)).join('');
+  const calcItems = [...childrenOf('calculator', lang).map((p) => p.id), 'units', 'converter'].map((id) => item(id)).join('');
+  const guideItems = childrenOf('guides', lang).map((p) => item(p.id)).join('');
   const mobileLinks = [
     ['home', u.check],
     ['compress', u.compress],
@@ -133,7 +142,7 @@ function header(page: PageDef, lang: Lang, c: Content): string {
 
   return `<header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="${pageUrl('home', lang)}" aria-label="${esc(u.home)}">${LOGO_MARK(30)}<span class="logo__word">file-size<span>.com</span></span></a>
+    <a class="logo" href="${pageUrl('home', lang)}" aria-label="${esc(u.home)}">${LOGO_MARK(30)}<span class="logo__word">file-size</span></a>
     <nav class="nav" aria-label="${esc(u.main)}">
       <ul class="nav__list">
         <li><a class="nav__link" href="${pageUrl('home', lang)}"${cur('home')}>${esc(u.check)}</a></li>
@@ -143,9 +152,9 @@ function header(page: PageDef, lang: Lang, c: Content): string {
             <div class="menu__panel">${compressItems}<a class="menu__all" href="${pageUrl('compress', lang)}">${esc(u.allCompress)} →</a></div>
           </details>
         </li>
-        <li><a class="nav__link" href="${pageUrl('limits', lang)}"${cur('limits')}>${esc(u.limits)}</a></li>
-        <li><a class="nav__link" href="${pageUrl('calculator', lang)}"${cur('calculator')}>${esc(u.calculators)}</a></li>
-        <li><a class="nav__link" href="${pageUrl('guides', lang)}"${cur('guides')}>${esc(u.guides)}</a></li>
+        ${dropdown('limits', 'limits', u.limits, limitItems, u.allLimits, true)}
+        ${dropdown('calculator', 'calculator', u.calculators, calcItems, u.allCalculators)}
+        ${dropdown('guides', 'guides', u.guides, guideItems, u.allGuides, true)}
       </ul>
     </nav>
     <div class="site-header__actions">
@@ -170,18 +179,12 @@ function footer(lang: Lang, c: Content): string {
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a class="logo" href="${pageUrl('home', lang)}">${LOGO_MARK(26)}<span class="logo__word">file-size<span>.com</span></span></a>
+        <a class="logo" href="${pageUrl('home', lang)}">${LOGO_MARK(26)}<span class="logo__word">file-size</span></a>
         <p>${esc(c.ui.siteTagline)}</p>
         <p class="site-footer__langs">${LANGS.map((l) => `<a href="/${l}/" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_META[l].name}</a>`).join('')}</p>
       </div>
       <div><h2>${esc(f.tools)}</h2><ul>${['home', 'compress', 'compress-pdf', 'compress-image', 'compress-video', 'limits', 'increase', 'calculator'].map(link).join('')}</ul></div>
       <div><h2>${esc(f.learn)}</h2><ul>${['units', 'converter', 'guide-typical', 'guide-check', 'guide-image-formats', 'guide-video-minute'].map(link).join('')}</ul></div>
-      <div><h2>${esc(f.family)}</h2><ul>
-        <li><a href="${SISTERS.openOnline(lang)}" rel="noopener">${esc(f.openOnline)}</a> <small>open-online.com</small></li>
-        <li><a href="${SISTERS.aintob(lang)}" rel="noopener">${esc(f.aintob)}</a> <small>aintob.com</small></li>
-        <li><a href="${SISTERS.ohfis(lang)}" rel="noopener">${esc(f.ohfis)}</a> <small>ohfis.com</small></li>
-        <li><a href="${SISTERS.filesOnline(lang)}" rel="noopener">${esc(f.filesOnline)}</a> <small>files-online.com</small></li>
-      </ul></div>
     </div>
     <div class="site-footer__bottom">
       <span>${icon('lock', 14)} ${esc(f.note)}</span>
@@ -228,11 +231,13 @@ function chips(ids: string[], lang: Lang, c: Content, current?: string): string 
   return `<nav class="chips">${ids.map((id) => `<a class="chip${id === current ? ' is-active' : ''}" href="${pageUrl(id, lang)}"${id === current ? ' aria-current="page"' : ''}>${esc(c.pages[id].nav)}</a>`).join('')}</nav>`;
 }
 
-function sistersHtml(lang: Lang, c: Content, which: Array<keyof typeof SISTERS>): string {
-  return `<section class="section section--subtle"><div class="container"><h2 class="section__title section__title--sm">${esc(c.ui.section.more)}</h2><ul class="sister-grid">${which
+function familyHtml(id: string, lang: Lang, c: Content): string {
+  const keys = familyFor(id);
+  if (!keys.length) return '';
+  return `<section class="section section--subtle"><div class="container"><h2 class="section__title section__title--sm">${esc(c.ui.section.more)}</h2><ul class="sister-grid">${keys
     .map((k) => {
-      const [name, desc] = c.ui.sisters[k];
-      return `<li><a class="sister" href="${SISTERS[k](lang)}" rel="noopener"><strong>${esc(name)} ${icon('external', 14)}</strong><span>${esc(desc)}</span></a></li>`;
+      const l = FAMILY[k][lang];
+      return `<li><a class="sister" href="${esc(l.url)}" rel="noopener"><strong>${esc(l.label)} ${icon('external', 14)}</strong><span>${esc(new URL(l.url).hostname)}</span></a></li>`;
     })
     .join('')}</ul></div></section>`;
 }
@@ -330,8 +335,7 @@ function mainHtml(page: PageDef, lang: Lang, c: Content): string {
       .map(([ic, t, d]) => `<li class="feature"><span class="feature__icon">${icon(ic, 20)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`)
       .join('')}</ul></div></section>
 <section class="section section--subtle"><div class="container"><div class="section__head"><h2>${esc(c.ui.section.guides)}</h2><a href="${pageUrl('guides', lang)}">${esc(c.ui.section.allGuides)} →</a></div>${cardGrid(['guide-typical', 'guide-check', 'guide-image-formats', 'guide-video-minute'], lang, c, 'card-grid--4')}</div></section>
-${faqHtml(p.faq, c, lang)}
-${sistersHtml(lang, c, ['openOnline', 'aintob', 'ohfis', 'filesOnline'])}`;
+${faqHtml(p.faq, c, lang)}`;
   }
 
   if (page.group === 'legal') return legalHtml(page, lang, c);
@@ -374,10 +378,7 @@ ${sistersHtml(lang, c, ['openOnline', 'aintob', 'ohfis', 'filesOnline'])}`;
     related = `<section class="section"><div class="container"><h2 class="section__title section__title--sm">${esc(c.ui.section.related)}</h2>${cardGrid([...new Set([page.parent, ...sib])].filter((id) => PAGE_BY_ID.has(id)), lang, c, 'card-grid--compact')}</div></section>`;
   }
 
-  const sisterSet: Array<keyof typeof SISTERS> =
-    page.group === 'compress' ? (page.tool?.kind === 'pdf' || page.tool?.kind === 'office' ? ['ohfis', 'aintob', 'openOnline'] : ['aintob', 'openOnline', 'ohfis']) : page.group === 'guides' ? ['filesOnline', 'openOnline', 'aintob'] : ['openOnline', 'aintob', 'filesOnline'];
-
-  return `${head}${toolArea}${lists}${prose}${faqHtml(p.faq, c, lang)}${related}${sistersHtml(lang, c, sisterSet)}`;
+  return `${head}${toolArea}${lists}${prose}${faqHtml(p.faq, c, lang)}${related}${familyHtml(page.id, lang, c)}`;
 }
 
 function legalHtml(page: PageDef, lang: Lang, c: Content): string {
@@ -449,7 +450,7 @@ ${alternates}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#5A3FD6">
+<meta name="theme-color" content="#2557D6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

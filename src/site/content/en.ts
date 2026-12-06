@@ -18,6 +18,9 @@ export const ui = {
     close: 'Close menu',
     language: 'Language',
     allCompress: 'All compress tools',
+    allLimits: 'All limits',
+    allCalculators: 'All calculators',
+    allGuides: 'All guides',
     home: 'file-size.com home',
     breadcrumb: 'Breadcrumb',
     skip: 'Skip to content',
@@ -54,7 +57,7 @@ export const ui = {
   section: {
     related: 'Related tools',
     faq: 'Frequently asked questions',
-    more: 'More from the same family',
+    more: 'Related free tools',
     howTitle: 'How it works',
     steps: ['Drop your file or choose it.', 'Pick the strength or a target size.', 'Watch it shrink and download the result.'],
     guides: 'Guides',

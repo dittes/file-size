@@ -19,6 +19,9 @@ export const ui: Ui = {
     close: 'Menü schließen',
     language: 'Sprache',
     allCompress: 'Alle Werkzeuge zum Verkleinern',
+    allLimits: 'Alle Limits',
+    allCalculators: 'Alle Rechner',
+    allGuides: 'Alle Ratgeber',
     home: 'file-size.com Startseite',
     breadcrumb: 'Brotkrumen-Navigation',
     skip: 'Zum Inhalt springen',
@@ -55,7 +58,7 @@ export const ui: Ui = {
   section: {
     related: 'Verwandte Werkzeuge',
     faq: 'Häufige Fragen',
-    more: 'Mehr aus derselben Familie',
+    more: 'Passende kostenlose Tools',
     howTitle: 'So funktioniert es',
     steps: ['Datei ablegen oder auswählen.', 'Stärke oder Zielgröße wählen.', 'Zusehen, wie sie schrumpft, und das Ergebnis herunterladen.'],
     guides: 'Ratgeber',

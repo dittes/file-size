@@ -19,6 +19,9 @@ export const ui: Ui = {
     close: 'Zamknij menu',
     language: 'Język',
     allCompress: 'Wszystkie narzędzia do kompresji',
+    allLimits: 'Wszystkie limity',
+    allCalculators: 'Wszystkie kalkulatory',
+    allGuides: 'Wszystkie poradniki',
     home: 'file-size.com – strona główna',
     breadcrumb: 'Ścieżka nawigacji',
     skip: 'Przejdź do treści',
@@ -55,7 +58,7 @@ export const ui: Ui = {
   section: {
     related: 'Powiązane narzędzia',
     faq: 'Najczęstsze pytania',
-    more: 'Więcej z tej samej rodziny',
+    more: 'Powiązane darmowe narzędzia',
     howTitle: 'Jak to działa',
     steps: ['Upuść lub wybierz plik.', 'Wybierz siłę lub docelowy rozmiar.', 'Zobacz, jak się kurczy, i pobierz wynik.'],
     guides: 'Poradniki',
